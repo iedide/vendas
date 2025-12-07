@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Clientes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d0d0d;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 10px #00ffcc;
+        }
+        h2 {
+            text-align: center;
+            color: #00ffcc;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Cadastro de Cliente</h2>
+
+    <label>Nome:</label>
+    <input type="text" id="nome">
+
+    <label>Número:</label>
+    <input type="text" id="numero">
+
+    <label>Endereço:</label>
+    <input type="text" id="endereco">
+
+    <label>Encomenda:</label>
+    <select name="encomenda" id="encomenda">
+        <option value="sim">Sim</option>
+        <option value="não">Não</option>
+    </select>
+
+    <label>Entrega:</label>
+    <select name="entrega" id="entrega">
+        <option value="sim">Sim</option>
+        <option value="não">Não</option>
+    </select>
+
+    <label>Horario</label>
+    <select name="horario" id="horario">
+        <option value="9-12">9h - 12h</option>
+        <option value="12-16">12h - 16h</option>
+    </select>
+
+    <label>Dia de semana</label>
+    <input type="text" id="dia">
+
+    <label>Quantidade de produtos:</label>
+    <input type="number" id="quantidade" min="1" value="1">
+
+    <button onclick="enviarWhatsApp()" style="background:#25D366;">Enviar para WhatsApp</button>
+
+    
+</div>
+
+<script>
+// pegar ou iniciar número de série
+let numeroSerie = Number(localStorage.getItem("numeroSerie")) || 1;
+
+function enviarWhatsApp() {
+    const nome = document.getElementById('nome').value.trim();
+    const numero = document.getElementById('numero').value.trim();
+    const endereco = document.getElementById('endereco').value.trim();
+    const encomenda = document.getElementById('encomenda').value;
+    const quantidade = Number(document.getElementById('quantidade').value);
+    const entrega = document.getElementById('entrega').value;
+    const horario = document.getElementById('horario').value;
+    const dia = document.getElementById('dia').value;
+    let preco = 7000;
+    let total = preco * quantidade;
+
+    // mensagem com número de série
+    const mensagem =
+        `Novo pedido - Cliente Nº ${numeroSerie}%0A%0A` +
+        `Nome: ${nome}%0A` +
+        `Número: ${numero}%0A` +
+        `Endereço: ${endereco}%0A` +
+        `Encomendar: ${encomenda}%0A` +
+        `Entrega: ${entrega}%0A` +
+        `Horario: ${horario}%0A` +
+        `Data: ${dia}%0A` +
+        `Quantidade: ${quantidade}%0A` +
+        `Preço por unidade: ${preco} kz%0A`;
+
+    const meuNumero = "244921105674";
+
+    window.open(`https://wa.me/${meuNumero}?text=${mensagem}`);
+
+    // aumentar e salvar o número de série
+    numeroSerie++;
+    localStorage.setItem("numeroSerie", numeroSerie);
+}
+
+</script>
+</body>
+</html>
